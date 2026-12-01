@@ -1,0 +1,265 @@
+{
+  "type": "AdaptiveCard",
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "TextBlock",
+      "text": "Customize Greenroom",
+      "size": "Medium",
+      "weight": "Bolder"
+    },
+    {
+      "type": "ColumnSet",
+      "spacing": "Medium",
+      "columns": [
+        {
+          "type": "Column",
+          "width": "auto",
+          "verticalContentAlignment": "Center",
+          "items": [
+            {
+              "type": "Image",
+              "url": "${artworkIconUrl}",
+              "width": "18px",
+              "height": "18px",
+              "altText": "Album art style"
+            }
+          ]
+        },
+        {
+          "type": "Column",
+          "width": "stretch",
+          "verticalContentAlignment": "Center",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "Album art style",
+              "size": "Small",
+              "weight": "Bolder"
+            }
+          ]
+        },
+        {
+          "type": "Column",
+          "width": "auto",
+          "verticalContentAlignment": "Center",
+          "items": [
+            {
+              "type": "Input.ChoiceSet",
+              "id": "artStyle",
+              "style": "compact",
+              "value": "${artStyle}",
+              "choices": [
+                {
+                  "title": "Default",
+                  "value": "current"
+                },
+                {
+                  "title": "Rounded Rectangle",
+                  "value": "rounded"
+                },
+                {
+                  "title": "Circle",
+                  "value": "circle"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ColumnSet",
+      "spacing": "Small",
+      "columns": [
+        {
+          "type": "Column",
+          "width": "auto",
+          "verticalContentAlignment": "Center",
+          "items": [
+            {
+              "type": "Image",
+              "url": "${timelineIconUrl}",
+              "width": "18px",
+              "height": "18px",
+              "altText": "Progress bar"
+            }
+          ]
+        },
+        {
+          "type": "Column",
+          "width": "stretch",
+          "verticalContentAlignment": "Center",
+          "items": [
+            {
+              "type": "Input.Toggle",
+              "id": "showProgress",
+              "title": "Progress bar & timestamps",
+              "valueOn": "true",
+              "valueOff": "false",
+              "value": "${showProgress}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ColumnSet",
+      "spacing": "Small",
+      "columns": [
+        {
+          "type": "Column",
+          "width": "auto",
+          "verticalContentAlignment": "Center",
+          "items": [
+            {
+              "type": "Image",
+              "url": "${albumIconUrl}",
+              "width": "18px",
+              "height": "18px",
+              "altText": "Album name"
+            }
+          ]
+        },
+        {
+          "type": "Column",
+          "width": "stretch",
+          "verticalContentAlignment": "Center",
+          "items": [
+            {
+              "type": "Input.Toggle",
+              "id": "showAlbum",
+              "title": "Album name (Large)",
+              "valueOn": "true",
+              "valueOff": "false",
+              "value": "${showAlbum}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ColumnSet",
+      "spacing": "Small",
+      "columns": [
+        {
+          "type": "Column",
+          "width": "auto",
+          "verticalContentAlignment": "Center",
+          "items": [
+            {
+              "type": "Image",
+              "url": "${controlsIconUrl}",
+              "width": "18px",
+              "height": "18px",
+              "altText": "Extra controls"
+            }
+          ]
+        },
+        {
+          "type": "Column",
+          "width": "stretch",
+          "verticalContentAlignment": "Center",
+          "items": [
+            {
+              "type": "Input.Toggle",
+              "id": "showExtraControls",
+              "title": "Shuffle, repeat & save buttons",
+              "valueOn": "true",
+              "valueOff": "false",
+              "value": "${showExtraControls}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ColumnSet",
+      "spacing": "Small",
+      "columns": [
+        {
+          "type": "Column",
+          "width": "auto",
+          "verticalContentAlignment": "Center",
+          "items": [
+            {
+              "type": "Image",
+              "url": "${queueIconUrl}",
+              "width": "18px",
+              "height": "18px",
+              "altText": "Up Next queue"
+            }
+          ]
+        },
+        {
+          "type": "Column",
+          "width": "stretch",
+          "verticalContentAlignment": "Center",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "Up Next tracks (Large)",
+              "size": "Small",
+              "weight": "Bolder"
+            }
+          ]
+        },
+        {
+          "type": "Column",
+          "width": "auto",
+          "verticalContentAlignment": "Center",
+          "items": [
+            {
+              "type": "Input.ChoiceSet",
+              "id": "queueCount",
+              "style": "compact",
+              "value": "${queueCount}",
+              "choices": [
+                {
+                  "title": "Hide",
+                  "value": "0"
+                },
+                {
+                  "title": "1 track",
+                  "value": "1"
+                },
+                {
+                  "title": "2 tracks",
+                  "value": "2"
+                },
+                {
+                  "title": "3 tracks",
+                  "value": "3"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Execute",
+      "title": "Save",
+      "verb": "customize_save",
+      "style": "positive",
+      "iconUrl": "${saveIconUrl}"
+    },
+    {
+      "type": "Action.Execute",
+      "title": "Cancel",
+      "verb": "customize_cancel",
+      "iconUrl": "${cancelIconUrl}"
+    },
+    {
+      "type": "Action.Execute",
+      "title": "Disconnect Spotify",
+      "verb": "spotify_logout",
+      "style": "destructive",
+      "iconUrl": "${signOutIconUrl}",
+      "$when": "${isAuthenticated}"
+    }
+  ]
+}

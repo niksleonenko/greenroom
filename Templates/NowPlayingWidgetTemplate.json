@@ -1,0 +1,836 @@
+﻿{
+  "type": "AdaptiveCard",
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "Container",
+      "$when": "${!isAuthenticated}",
+      "height": "stretch",
+      "verticalContentAlignment": "Center",
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "Connect in Greenroom",
+          "size": "Medium",
+          "weight": "Bolder",
+          "horizontalAlignment": "Center",
+          "wrap": true
+        },
+        {
+          "type": "TextBlock",
+          "text": "Open Greenroom to sign in with Spotify and configure your widget.",
+          "size": "Small",
+          "isSubtle": true,
+          "wrap": true,
+          "horizontalAlignment": "Center",
+          "spacing": "Small"
+        },
+        {
+          "type": "TextBlock",
+          "text": "${errorMessage}",
+          "color": "Attention",
+          "size": "Small",
+          "wrap": true,
+          "horizontalAlignment": "Center",
+          "spacing": "Small",
+          "$when": "${errorMessage != ''}"
+        },
+        {
+          "type": "ColumnSet",
+          "spacing": "Medium",
+          "columns": [
+            {
+              "type": "Column",
+              "width": "stretch",
+              "items": []
+            },
+            {
+              "type": "Column",
+              "width": "auto",
+              "items": [
+                {
+                  "type": "ActionSet",
+                  "actions": [
+                    {
+                      "type": "Action.Execute",
+                      "title": "Open Greenroom",
+                      "iconUrl": "${openAppIconUrl}",
+                      "verb": "spotify_login"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "Column",
+              "width": "stretch",
+              "items": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Container",
+      "height": "stretch",
+      "verticalContentAlignment": "Center",
+      "$when": "${isAuthenticated}",
+      "items": [
+        {
+          "type": "ColumnSet",
+          "spacing": "Medium",
+          "$when": "${widgetSize == 'small'}",
+          "columns": [
+            {
+              "type": "Column",
+              "width": "auto",
+              "verticalContentAlignment": "Center",
+              "$when": "${thumbnailUrl != '' && smallArtPosition != 'right'}",
+              "items": [
+                {
+                  "type": "Image",
+                  "url": "${thumbnailUrl}",
+                  "width": "64px",
+                  "height": "64px",
+                  "altText": "${title} cover",
+                  "$when": "${artStyle != 'circle'}"
+                },
+                {
+                  "type": "Image",
+                  "url": "${thumbnailUrl}",
+                  "width": "64px",
+                  "height": "64px",
+                  "style": "person",
+                  "altText": "${title} cover",
+                  "$when": "${artStyle == 'circle'}"
+                }
+              ]
+            },
+            {
+              "type": "Column",
+              "width": "36px",
+              "verticalContentAlignment": "Center",
+              "$when": "${hasMedia && smallArtPosition == 'right'}",
+              "items": [
+                {
+                  "type": "Container",
+                  "minHeight": "36px",
+                  "style": "emphasis",
+                  "verticalContentAlignment": "Center",
+                  "selectAction": {
+                    "type": "Action.Execute",
+                    "tooltip": "${playPauseLabel}",
+                    "verb": "media_play_pause"
+                  },
+                  "items": [
+                    {
+                      "type": "Image",
+                      "url": "${playPauseIconUrl}",
+                      "width": "16px",
+                      "height": "16px",
+                      "horizontalAlignment": "Center",
+                      "altText": "${playPauseLabel}"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "Column",
+              "width": "stretch",
+              "verticalContentAlignment": "Center",
+              "$when": "${smallArtPosition != 'right'}",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "${title}",
+                  "size": "Medium",
+                  "weight": "Bolder",
+                  "maxLines": 1
+                },
+                {
+                  "type": "TextBlock",
+                  "text": "${artist}",
+                  "size": "Small",
+                  "isSubtle": true,
+                  "maxLines": 1,
+                  "spacing": "None"
+                },
+                {
+                  "type": "TextBlock",
+                  "text": "${album}",
+                  "size": "Small",
+                  "isSubtle": true,
+                  "maxLines": 1,
+                  "spacing": "None",
+                  "$when": "${showAlbum && album != ''}"
+                }
+              ]
+            },
+            {
+              "type": "Column",
+              "width": "stretch",
+              "verticalContentAlignment": "Center",
+              "$when": "${smallArtPosition == 'right'}",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "${title}",
+                  "size": "Medium",
+                  "weight": "Bolder",
+                  "horizontalAlignment": "Right",
+                  "maxLines": 1
+                },
+                {
+                  "type": "TextBlock",
+                  "text": "${artist}",
+                  "size": "Small",
+                  "isSubtle": true,
+                  "horizontalAlignment": "Right",
+                  "maxLines": 1,
+                  "spacing": "None"
+                },
+                {
+                  "type": "TextBlock",
+                  "text": "${album}",
+                  "size": "Small",
+                  "isSubtle": true,
+                  "horizontalAlignment": "Right",
+                  "maxLines": 1,
+                  "spacing": "None",
+                  "$when": "${showAlbum && album != ''}"
+                }
+              ]
+            },
+            {
+              "type": "Column",
+              "width": "36px",
+              "verticalContentAlignment": "Center",
+              "$when": "${hasMedia && smallArtPosition != 'right'}",
+              "items": [
+                {
+                  "type": "Container",
+                  "minHeight": "36px",
+                  "style": "emphasis",
+                  "verticalContentAlignment": "Center",
+                  "selectAction": {
+                    "type": "Action.Execute",
+                    "tooltip": "${playPauseLabel}",
+                    "verb": "media_play_pause"
+                  },
+                  "items": [
+                    {
+                      "type": "Image",
+                      "url": "${playPauseIconUrl}",
+                      "width": "16px",
+                      "height": "16px",
+                      "horizontalAlignment": "Center",
+                      "altText": "${playPauseLabel}"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "Column",
+              "width": "auto",
+              "verticalContentAlignment": "Center",
+              "$when": "${thumbnailUrl != '' && smallArtPosition == 'right'}",
+              "items": [
+                {
+                  "type": "Image",
+                  "url": "${thumbnailUrl}",
+                  "width": "64px",
+                  "height": "64px",
+                  "altText": "${title} cover",
+                  "$when": "${artStyle != 'circle'}"
+                },
+                {
+                  "type": "Image",
+                  "url": "${thumbnailUrl}",
+                  "width": "64px",
+                  "height": "64px",
+                  "style": "person",
+                  "altText": "${title} cover",
+                  "$when": "${artStyle == 'circle'}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Container",
+          "spacing": "Small",
+          "$when": "${(widgetSize == 'medium' || widgetSize == 'large') && largeArtPosition == 'default'}",
+          "items": [
+            {
+              "type": "Image",
+              "url": "${thumbnailUrl}",
+              "width": "100px",
+              "height": "100px",
+              "horizontalAlignment": "Center",
+              "$when": "${widgetSize == 'medium' && thumbnailUrl != '' && artStyle != 'circle'}",
+              "altText": "${title} cover"
+            },
+            {
+              "type": "Image",
+              "url": "${thumbnailUrl}",
+              "width": "100px",
+              "height": "100px",
+              "style": "person",
+              "horizontalAlignment": "Center",
+              "$when": "${widgetSize == 'medium' && thumbnailUrl != '' && artStyle == 'circle'}",
+              "altText": "${title} cover"
+            },
+            {
+              "type": "Image",
+              "url": "${thumbnailUrl}",
+              "width": "88px",
+              "height": "88px",
+              "horizontalAlignment": "Center",
+              "$when": "${widgetSize == 'large' && thumbnailUrl != '' && artStyle != 'circle'}",
+              "altText": "${title} cover"
+            },
+            {
+              "type": "Image",
+              "url": "${thumbnailUrl}",
+              "width": "88px",
+              "height": "88px",
+              "style": "person",
+              "horizontalAlignment": "Center",
+              "$when": "${widgetSize == 'large' && thumbnailUrl != '' && artStyle == 'circle'}",
+              "altText": "${title} cover"
+            },
+            {
+              "type": "TextBlock",
+              "text": "${title}",
+              "size": "Medium",
+              "weight": "Bolder",
+              "maxLines": 1,
+              "horizontalAlignment": "Center",
+              "spacing": "Small",
+              "$when": "${widgetSize == 'medium'}"
+            },
+            {
+              "type": "TextBlock",
+              "text": "${title}",
+              "size": "Large",
+              "weight": "Bolder",
+              "wrap": true,
+              "maxLines": 2,
+              "horizontalAlignment": "Center",
+              "spacing": "Medium",
+              "$when": "${widgetSize == 'large'}"
+            },
+            {
+              "type": "TextBlock",
+              "text": "${artist}",
+              "size": "Small",
+              "maxLines": 1,
+              "horizontalAlignment": "Center",
+              "spacing": "None",
+              "$when": "${widgetSize == 'medium'}"
+            },
+            {
+              "type": "TextBlock",
+              "text": "${artist}",
+              "size": "Default",
+              "wrap": true,
+              "maxLines": 1,
+              "horizontalAlignment": "Center",
+              "spacing": "Small",
+              "$when": "${widgetSize == 'large'}"
+            },
+            {
+              "type": "TextBlock",
+              "text": "${album}",
+              "size": "Small",
+              "isSubtle": true,
+              "wrap": true,
+              "maxLines": 1,
+              "horizontalAlignment": "Center",
+              "spacing": "None",
+              "$when": "${showAlbum && album != ''}"
+            }
+          ]
+        },
+        {
+          "type": "ColumnSet",
+          "spacing": "Medium",
+          "$when": "${(widgetSize == 'medium' || widgetSize == 'large') && largeArtPosition != 'default'}",
+          "columns": [
+            {
+              "type": "Column",
+              "width": "auto",
+              "verticalContentAlignment": "Center",
+              "$when": "${thumbnailUrl != '' && largeArtPosition == 'left'}",
+              "items": [
+                {
+                  "type": "Image",
+                  "url": "${thumbnailUrl}",
+                  "width": "84px",
+                  "height": "84px",
+                  "altText": "${title} cover",
+                  "$when": "${artStyle != 'circle'}"
+                },
+                {
+                  "type": "Image",
+                  "url": "${thumbnailUrl}",
+                  "width": "84px",
+                  "height": "84px",
+                  "style": "person",
+                  "altText": "${title} cover",
+                  "$when": "${artStyle == 'circle'}"
+                }
+              ]
+            },
+            {
+              "type": "Column",
+              "width": "stretch",
+              "verticalContentAlignment": "Center",
+              "$when": "${largeArtPosition == 'left'}",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "${title}",
+                  "size": "Medium",
+                  "weight": "Bolder",
+                  "maxLines": 2,
+                  "wrap": true
+                },
+                {
+                  "type": "TextBlock",
+                  "text": "${artist}",
+                  "size": "Small",
+                  "maxLines": 1,
+                  "spacing": "Small"
+                },
+                {
+                  "type": "TextBlock",
+                  "text": "${album}",
+                  "size": "Small",
+                  "isSubtle": true,
+                  "maxLines": 1,
+                  "spacing": "None",
+                  "$when": "${showAlbum && album != ''}"
+                }
+              ]
+            },
+            {
+              "type": "Column",
+              "width": "stretch",
+              "verticalContentAlignment": "Center",
+              "$when": "${largeArtPosition == 'right'}",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "${title}",
+                  "size": "Medium",
+                  "weight": "Bolder",
+                  "horizontalAlignment": "Right",
+                  "maxLines": 2,
+                  "wrap": true
+                },
+                {
+                  "type": "TextBlock",
+                  "text": "${artist}",
+                  "size": "Small",
+                  "horizontalAlignment": "Right",
+                  "maxLines": 1,
+                  "spacing": "Small"
+                },
+                {
+                  "type": "TextBlock",
+                  "text": "${album}",
+                  "size": "Small",
+                  "isSubtle": true,
+                  "horizontalAlignment": "Right",
+                  "maxLines": 1,
+                  "spacing": "None",
+                  "$when": "${showAlbum && album != ''}"
+                }
+              ]
+            },
+            {
+              "type": "Column",
+              "width": "auto",
+              "verticalContentAlignment": "Center",
+              "$when": "${thumbnailUrl != '' && largeArtPosition == 'right'}",
+              "items": [
+                {
+                  "type": "Image",
+                  "url": "${thumbnailUrl}",
+                  "width": "84px",
+                  "height": "84px",
+                  "altText": "${title} cover",
+                  "$when": "${artStyle != 'circle'}"
+                },
+                {
+                  "type": "Image",
+                  "url": "${thumbnailUrl}",
+                  "width": "84px",
+                  "height": "84px",
+                  "style": "person",
+                  "altText": "${title} cover",
+                  "$when": "${artStyle == 'circle'}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "TextBlock",
+          "text": "${errorMessage}",
+          "color": "Attention",
+          "size": "Small",
+          "wrap": true,
+          "horizontalAlignment": "Center",
+          "spacing": "Small",
+          "$when": "${errorMessage != ''}"
+        },
+        {
+          "type": "ColumnSet",
+          "spacing": "Small",
+          "$when": "${widgetSize == 'small' && showProgress && progressBarUrl != ''}",
+          "columns": [
+            {
+              "type": "Column",
+              "width": "auto",
+              "verticalContentAlignment": "Center",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "${positionText}",
+                  "size": "Small",
+                  "isSubtle": true
+                }
+              ]
+            },
+            {
+              "type": "Column",
+              "width": "stretch",
+              "verticalContentAlignment": "Center",
+              "items": [
+                {
+                  "type": "Image",
+                  "url": "${progressBarUrl}",
+                  "size": "Stretch",
+                  "height": "4px",
+                  "altText": "Playback progress"
+                }
+              ]
+            },
+            {
+              "type": "Column",
+              "width": "auto",
+              "verticalContentAlignment": "Center",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "${durationText}",
+                  "size": "Small",
+                  "isSubtle": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ColumnSet",
+          "spacing": "Large",
+          "$when": "${widgetSize != 'small' && showProgress && progressBarUrl != ''}",
+          "columns": [
+            {
+              "type": "Column",
+              "width": "auto",
+              "verticalContentAlignment": "Center",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "${positionText}",
+                  "size": "Small",
+                  "isSubtle": true
+                }
+              ]
+            },
+            {
+              "type": "Column",
+              "width": "stretch",
+              "verticalContentAlignment": "Center",
+              "items": [
+                {
+                  "type": "Image",
+                  "url": "${progressBarUrl}",
+                  "size": "Stretch",
+                  "height": "4px",
+                  "altText": "Playback progress"
+                }
+              ]
+            },
+            {
+              "type": "Column",
+              "width": "auto",
+              "verticalContentAlignment": "Center",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "${durationText}",
+                  "size": "Small",
+                  "isSubtle": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ColumnSet",
+          "spacing": "Medium",
+          "$when": "${widgetSize != 'small' && hasMedia}",
+          "columns": [
+            {
+              "type": "Column",
+              "width": "stretch",
+              "items": []
+            },
+            {
+              "type": "Column",
+              "width": "40px",
+              "minHeight": "38px",
+              "style": "emphasis",
+              "verticalContentAlignment": "Center",
+              "$when": "${showExtraControls}",
+              "selectAction": {
+                "type": "Action.Execute",
+                "tooltip": "${shuffleTooltip}",
+                "verb": "media_shuffle"
+              },
+              "items": [
+                {
+                  "type": "Image",
+                  "url": "${shuffleIconUrl}",
+                  "width": "16px",
+                  "height": "16px",
+                  "horizontalAlignment": "Center",
+                  "altText": "${shuffleTooltip}"
+                }
+              ]
+            },
+            {
+              "type": "Column",
+              "width": "40px",
+              "minHeight": "38px",
+              "spacing": "Small",
+              "style": "emphasis",
+              "verticalContentAlignment": "Center",
+              "selectAction": {
+                "type": "Action.Execute",
+                "tooltip": "Previous",
+                "verb": "media_prev"
+              },
+              "items": [
+                {
+                  "type": "Image",
+                  "url": "${prevIconUrl}",
+                  "width": "16px",
+                  "height": "16px",
+                  "horizontalAlignment": "Center",
+                  "altText": "Previous"
+                }
+              ]
+            },
+            {
+              "type": "Column",
+              "width": "40px",
+              "minHeight": "38px",
+              "spacing": "Small",
+              "style": "emphasis",
+              "verticalContentAlignment": "Center",
+              "selectAction": {
+                "type": "Action.Execute",
+                "tooltip": "${playPauseLabel}",
+                "verb": "media_play_pause"
+              },
+              "items": [
+                {
+                  "type": "Image",
+                  "url": "${playPauseIconUrl}",
+                  "width": "16px",
+                  "height": "16px",
+                  "horizontalAlignment": "Center",
+                  "altText": "${playPauseLabel}"
+                }
+              ]
+            },
+            {
+              "type": "Column",
+              "width": "40px",
+              "minHeight": "38px",
+              "spacing": "Small",
+              "style": "emphasis",
+              "verticalContentAlignment": "Center",
+              "selectAction": {
+                "type": "Action.Execute",
+                "tooltip": "Next",
+                "verb": "media_next"
+              },
+              "items": [
+                {
+                  "type": "Image",
+                  "url": "${nextIconUrl}",
+                  "width": "16px",
+                  "height": "16px",
+                  "horizontalAlignment": "Center",
+                  "altText": "Next"
+                }
+              ]
+            },
+            {
+              "type": "Column",
+              "width": "40px",
+              "minHeight": "38px",
+              "spacing": "Small",
+              "style": "emphasis",
+              "verticalContentAlignment": "Center",
+              "$when": "${showExtraControls}",
+              "selectAction": {
+                "type": "Action.Execute",
+                "tooltip": "${repeatTooltip}",
+                "verb": "media_repeat"
+              },
+              "items": [
+                {
+                  "type": "Image",
+                  "url": "${repeatIconUrl}",
+                  "width": "16px",
+                  "height": "16px",
+                  "horizontalAlignment": "Center",
+                  "altText": "${repeatTooltip}"
+                }
+              ]
+            },
+            {
+              "type": "Column",
+              "width": "40px",
+              "minHeight": "38px",
+              "spacing": "Small",
+              "style": "emphasis",
+              "verticalContentAlignment": "Center",
+              "$when": "${showExtraControls}",
+              "selectAction": {
+                "type": "Action.Execute",
+                "tooltip": "${saveTooltip}",
+                "verb": "media_save_toggle"
+              },
+              "items": [
+                {
+                  "type": "Image",
+                  "url": "${saveIconUrl}",
+                  "width": "16px",
+                  "height": "16px",
+                  "horizontalAlignment": "Center",
+                  "altText": "${saveTooltip}"
+                }
+              ]
+            },
+            {
+              "type": "Column",
+              "width": "stretch",
+              "items": []
+            }
+          ]
+        },
+        {
+          "type": "Container",
+          "spacing": "Medium",
+          "$when": "${widgetSize == 'large' && queueCount > 0 && hasQueue}",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "Up Next",
+              "size": "Small",
+              "weight": "Bolder",
+              "isSubtle": true
+            },
+            {
+              "type": "ColumnSet",
+              "$data": "${queue}",
+              "spacing": "Small",
+              "columns": [
+                {
+                  "type": "Column",
+                  "width": "28px",
+                  "verticalContentAlignment": "Center",
+                  "items": [
+                    {
+                      "type": "Container",
+                      "minHeight": "28px",
+                      "backgroundImage": {
+                        "url": "${imageUrl}",
+                        "fillMode": "cover"
+                      },
+                      "items": [],
+                      "$when": "${artStyle == 'current'}"
+                    },
+                    {
+                      "type": "Image",
+                      "url": "${imageUrl}",
+                      "width": "28px",
+                      "height": "28px",
+                      "altText": "${title}",
+                      "$when": "${artStyle == 'rounded'}"
+                    },
+                    {
+                      "type": "Image",
+                      "url": "${imageUrl}",
+                      "width": "28px",
+                      "height": "28px",
+                      "style": "person",
+                      "altText": "${title}",
+                      "$when": "${artStyle == 'circle'}"
+                    }
+                  ]
+                },
+                {
+                  "type": "Column",
+                  "width": "stretch",
+                  "verticalContentAlignment": "Center",
+                  "items": [
+                    {
+                      "type": "TextBlock",
+                      "text": "${title}",
+                      "size": "Small",
+                      "weight": "Bolder",
+                      "maxLines": 1
+                    },
+                    {
+                      "type": "TextBlock",
+                      "text": "${artist}",
+                      "size": "Small",
+                      "isSubtle": true,
+                      "maxLines": 1,
+                      "spacing": "None"
+                    }
+                  ]
+                },
+                {
+                  "type": "Column",
+                  "width": "auto",
+                  "verticalContentAlignment": "Center",
+                  "items": [
+                    {
+                      "type": "TextBlock",
+                      "text": "${durationText}",
+                      "size": "Small",
+                      "isSubtle": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

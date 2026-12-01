@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:uap3="http://schemas.microsoft.com/appx/manifest/uap/windows10/3"
+  xmlns:com="http://schemas.microsoft.com/appx/manifest/com/windows10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap uap3 com rescap">
+
+  <Identity
+    Name="Greenroom"
+    Publisher="CN=Greenroom"
+    Version="1.0.9.0" />
+
+  <Properties>
+    <DisplayName>Greenroom</DisplayName>
+    <PublisherDisplayName>Greenroom</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Universal" MinVersion="10.0.19041.0" MaxVersionTested="10.0.26100.0" />
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.19041.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="x-generate" />
+  </Resources>
+
+  <Applications>
+    <Application
+      Id="App"
+      Executable="$targetnametoken$.exe"
+      EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements
+        DisplayName="Greenroom"
+        Description="Greenroom — Spotify Now Playing widget and feed for Windows 11"
+        BackgroundColor="transparent"
+        Square150x150Logo="Assets\Square150x150Logo.png"
+        Square44x44Logo="Assets\Square44x44Logo.png">
+        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" />
+        <uap:SplashScreen Image="Assets\SplashScreen.png" />
+      </uap:VisualElements>
+
+      <Extensions>
+        <!-- Out-of-process COM server declaration for widget & feed providers -->
+        <com:Extension Category="windows.comServer">
+          <com:ComServer>
+            <com:ExeServer
+              Executable="Greenroom.exe"
+              Arguments="-RegisterProcessAsComServer"
+              DisplayName="Greenroom">
+              <com:Class
+                Id="4B3D6B4A-7C91-4E2A-9B1F-8F3C2D1E0A55"
+                DisplayName="WidgetProvider" />
+            </com:ExeServer>
+          </com:ComServer>
+        </com:Extension>
+
+        <!-- Windows 11 Widget Provider registration -->
+        <uap3:Extension Category="windows.appExtension">
+          <uap3:AppExtension
+            Name="com.microsoft.windows.widgets"
+            DisplayName="Greenroom"
+            Id="GreenroomWidgetExtension"
+            PublicFolder="Public">
+            <uap3:Properties>
+              <WidgetProvider>
+                <ProviderIcons>
+                  <Icon Path="Public\ProviderIcon.png" />
+                </ProviderIcons>
+                <Activation>
+                  <CreateInstance ClassId="4B3D6B4A-7C91-4E2A-9B1F-8F3C2D1E0A55" />
+                </Activation>
+                <Definitions>
+                  <Definition
+                    Id="NowPlaying_Widget"
+                    DisplayName="Greenroom"
+                    Description="Spotify playback metadata and controls via the Spotify Web API."
+                    AllowMultiple="false"
+                    IsCustomizable="false">
+                    <Capabilities>
+                      <Capability>
+                        <Size Name="small" />
+                      </Capability>
+                      <Capability>
+                        <Size Name="medium" />
+                      </Capability>
+                      <Capability>
+                        <Size Name="large" />
+                      </Capability>
+                    </Capabilities>
+                    <ThemeResources>
+                      <Icons>
+                        <Icon Path="Public\ProviderIcon.png" />
+                      </Icons>
+                      <Screenshots>
+                        <Screenshot Path="Public\NowPlayingScreenshot.png" DisplayAltText="Greenroom medium widget preview" />
+                        <Screenshot Path="Public\NowPlayingScreenshot_Small.png" DisplayAltText="Greenroom small widget preview" />
+                        <Screenshot Path="Public\NowPlayingScreenshot_Large.png" DisplayAltText="Greenroom large widget preview" />
+                      </Screenshots>
+                      <LightMode>
+                        <Icons>
+                          <Icon Path="Public\ProviderIcon.png" />
+                        </Icons>
+                        <Screenshots>
+                          <Screenshot Path="Public\NowPlayingScreenshot_Light.png" DisplayAltText="Greenroom medium widget preview" />
+                          <Screenshot Path="Public\NowPlayingScreenshot_Small_Light.png" DisplayAltText="Greenroom small widget preview" />
+                          <Screenshot Path="Public\NowPlayingScreenshot_Large_Light.png" DisplayAltText="Greenroom large widget preview" />
+                        </Screenshots>
+                      </LightMode>
+                    </ThemeResources>
+                  </Definition>
+                </Definitions>
+              </WidgetProvider>
+            </uap3:Properties>
+          </uap3:AppExtension>
+        </uap3:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <Capability Name="internetClient" />
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+</Package>

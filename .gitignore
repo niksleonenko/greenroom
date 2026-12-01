@@ -1,0 +1,20 @@
+# Build & IDE artifacts
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.cache
+AppPackages/
+BundleArtifacts/
+
+# Website staging folder (hosted separately on leonen.co)
+website_dist/
+
+# Local user data, tokens & signing certs
+spotify.json
+widget_config.json
+app_state.json
+*.pfx
+*.cer
+*.key
