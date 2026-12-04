@@ -8,13 +8,13 @@
   IgnorableNamespaces="uap uap3 com rescap">
 
   <Identity
-    Name="Greenroom"
-    Publisher="CN=Greenroom"
+    Name="Nikseoenko.Greenroom"
+    Publisher="CN=051B9D6A-9025-4019-B839-A13AB5A078E5"
     Version="1.0.9.0" />
 
   <Properties>
     <DisplayName>Greenroom</DisplayName>
-    <PublisherDisplayName>Greenroom</PublisherDisplayName>
+    <PublisherDisplayName>Niks Ļeoņenko</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
 
