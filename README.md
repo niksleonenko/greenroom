@@ -3,11 +3,12 @@
   <h1>Greenroom</h1>
   <p><strong>Spotify Now Playing widget &amp; WinUI 3 companion app for Windows 11</strong></p>
   <p>
+    <a href="https://apps.microsoft.com/detail/9N7M9DDV7WZ1?hl=en-us&gl=LV&ocid=pdpshare">Microsoft Store</a> •
     <a href="https://leonen.co/greenroom/">Website</a> •
     <a href="#features">Features</a> •
     <a href="#screenshots">Screenshots</a> •
     <a href="#privacy--security">Privacy &amp; Security</a> •
-    <a href="#build--install">Build &amp; Install</a>
+    <a href="#install--build">Install &amp; Build</a>
   </p>
 </div>
 
@@ -60,9 +61,15 @@ Greenroom runs **100% locally** on your PC and includes an interactive **Privacy
 - **[ImageHelper.cs](ImageHelper.cs)** — Renders themed progress bars, rounded artwork, and accent-tinted icons.
 - **[Templates/](Templates/)** — Adaptive Card v1.5 JSON templates (`NowPlayingWidgetTemplate.json` and `NowPlayingCustomizeTemplate.json`).
 
-## Build & Install
+## Install & Build
 
-### Prerequisites
+### Microsoft Store (Recommended)
+
+Download Greenroom directly from the **[Microsoft Store](https://apps.microsoft.com/detail/9N7M9DDV7WZ1?hl=en-us&gl=LV&ocid=pdpshare)**.
+
+### Build from Source
+
+#### Prerequisites
 
 1. **Windows 11** (22H2 or newer) with **Developer Mode** enabled (*Settings → System → For developers → Developer Mode*).
 2. **.NET 8 SDK** and **Windows App SDK / WinUI 3** tooling (Visual Studio 2022+ with the *Windows application development* workload).
