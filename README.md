@@ -10,6 +10,11 @@
     <a href="#privacy--security">Privacy &amp; Security</a> •
     <a href="#install--build">Install &amp; Build</a>
   </p>
+  <p>
+    <a href="https://apps.microsoft.com/detail/9N7M9DDV7WZ1?hl=en-us&gl=LV&ocid=pdpshare">
+      <img src="https://get.microsoft.com/images/en-us%20dark.svg" alt="Get it from Microsoft" width="200" />
+    </a>
+  </p>
 </div>
 
 ---
@@ -65,7 +70,9 @@ Greenroom runs **100% locally** on your PC and includes an interactive **Privacy
 
 ### Microsoft Store (Recommended)
 
-Download Greenroom directly from the **[Microsoft Store](https://apps.microsoft.com/detail/9N7M9DDV7WZ1?hl=en-us&gl=LV&ocid=pdpshare)**.
+<a href="https://apps.microsoft.com/detail/9N7M9DDV7WZ1?hl=en-us&gl=LV&ocid=pdpshare">
+  <img src="https://get.microsoft.com/images/en-us%20dark.svg" alt="Get it from Microsoft" width="200" />
+</a>
 
 ### Build from Source
 
